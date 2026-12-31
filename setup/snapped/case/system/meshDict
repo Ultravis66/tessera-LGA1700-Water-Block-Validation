@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class dictionary; object meshDict; }
+// This case was joined from parts meshed one by one (tools/parts/parts.py). It is not meshed itself:
+// to change the mesh, re-mesh the part concerned and assemble again.
+surfaceFile "constant/geometry.fms";
+maxCellSize 0.0011;
+assembledFrom
+{
+    tool    "tools/parts/parts.py";
+    project "block_snapped";
+    parts   (FV_Out Cold_Plate CPU FV_In Porous_Medium);
+}

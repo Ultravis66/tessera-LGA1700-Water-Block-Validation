@@ -1,0 +1,469 @@
+{
+ "boundaries": {
+  "Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out": {
+   "role": "wall"
+  },
+  "Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium": {
+   "role": "wall"
+  },
+  "FV_In_Porous_Medium_to_FV_In": {
+   "role": "wall"
+  },
+  "FV_In_outer": {
+   "role": "wall"
+  },
+  "FV_Out_Cold_Plate_to_FV_Out": {
+   "role": "wall"
+  },
+  "FV_Out_Porous_Medium_to_FV_Out": {
+   "role": "wall"
+  },
+  "FV_Out_outer": {
+   "role": "wall"
+  },
+  "Porous_Medium_Cold_Plate_to_Porous_Medium": {
+   "role": "wall"
+  },
+  "Porous_Medium_Porous_Medium_to_FV_In": {
+   "role": "wall"
+  },
+  "Porous_Medium_Porous_Medium_to_FV_Out": {
+   "role": "wall"
+  },
+  "Porous_Medium_outer": {
+   "role": "wall"
+  },
+  "Porous_Medium_to_FV_In_on_FV_In_Porous_Medium_to_FV_In": {
+   "role": "constraint"
+  },
+  "Porous_Medium_to_FV_In_on_Porous_Medium_Porous_Medium_to_FV_In": {
+   "role": "constraint"
+  },
+  "Porous_Medium_to_FV_Out_on_FV_Out_Porous_Medium_to_FV_Out": {
+   "role": "constraint"
+  },
+  "Porous_Medium_to_FV_Out_on_Porous_Medium_Porous_Medium_to_FV_Out": {
+   "role": "constraint"
+  },
+  "inlet": {
+   "T": 300.0,
+   "intensity": 0.01,
+   "lengthScale": 0.001,
+   "massFlow": 0.01,
+   "role": "massFlowInlet"
+  },
+  "nonConformalError_on_FV_In_Porous_Medium_to_FV_In": {
+   "role": "constraint"
+  },
+  "nonConformalError_on_FV_Out_Cold_Plate_to_FV_Out": {
+   "role": "constraint"
+  },
+  "nonConformalError_on_FV_Out_Porous_Medium_to_FV_Out": {
+   "role": "constraint"
+  },
+  "nonConformalError_on_Porous_Medium_Cold_Plate_to_Porous_Medium": {
+   "role": "constraint"
+  },
+  "nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_In": {
+   "role": "constraint"
+  },
+  "nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_Out": {
+   "role": "constraint"
+  },
+  "outlet": {
+   "T": 300.0,
+   "role": "pressureOutlet"
+  }
+ },
+ "initial": {
+  "T": 303.0,
+  "U": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fill": "level",
+  "fillLevel": 0.0,
+  "intensity": 0.05,
+  "p": 0.0,
+  "potentialFlow": false,
+  "referenceSpeed": 0.0,
+  "regions": 0,
+  "viscosityRatio": 10.0
+ },
+ "initialTyped": [
+  "T"
+ ],
+ "manualFiles": [],
+ "monitors": {
+  "coefficients": false,
+  "dragDirection": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "flowRates": true,
+  "forceOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "forcePatches": [],
+  "items": {},
+  "liftDirection": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "pressurePatches": [],
+  "referenceArea": 1.0,
+  "referenceDensity": 0.0,
+  "referenceLength": 1.0,
+  "yPlus": true
+ },
+ "numerics": {
+  "accuracy": "balanced",
+  "cflMax": 100.0,
+  "cflMaxUpdate": 0.2,
+  "cflMin": 1.0,
+  "cflStart": 5.0,
+  "densityFlux": "central",
+  "densityMachRef": 0.0,
+  "densityOpenBoundaries": "fixed",
+  "densityStepping": "explicit",
+  "gentleRelaxP": 0.1,
+  "gentleRelaxTurbulence": 0.4,
+  "gentleRelaxU": 0.3,
+  "gentleStart": "off",
+  "gradient": "auto",
+  "gradientLimiter": 1.0,
+  "limiterType": "minmod",
+  "nonOrthCorrection": "auto",
+  "nonOrthCorrectors": -1,
+  "nutMaxCoeff": 100000.0,
+  "outerCorrectors": 1,
+  "pressureCorrectors": 2,
+  "pressureGradient": "gaussLinear",
+  "pressureRelTol": 0.01,
+  "pseudoCo": 0.5,
+  "pseudoCoMax": 0.0,
+  "pseudoRampAfter": 200,
+  "relaxEnergy": 1.0,
+  "relaxP": 0.3,
+  "relaxTurbulence": 0.7,
+  "relaxU": 0.7,
+  "residualTarget": 1e-05,
+  "rotationRamp": 200,
+  "steadyCoupling": "SIMPLE",
+  "stepRelaxP": 1.0,
+  "stepRelaxTurbulence": 1.0,
+  "stepRelaxU": 1.0,
+  "timeScheme": "Euler"
+ },
+ "physics": {
+  "Cp": 4181.72,
+  "Pr": 5.9915,
+  "bodyAngularVelocity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxes": "global",
+  "bodyAxesOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxesX": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxesY": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bodyCentre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyDamper": 0.0,
+  "bodyDensity": 0.0,
+  "bodyFreeX": true,
+  "bodyFreeY": true,
+  "bodyFreeZ": true,
+  "bodyGravity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyInertia": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bodyInertiaProducts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyInner": 0.0,
+  "bodyKind": "walls",
+  "bodyMass": 1.0,
+  "bodyMotion": false,
+  "bodyOuter": 0.0,
+  "bodyPatches": [],
+  "bodyRelax": 0.0,
+  "bodyRemesh": true,
+  "bodyRemeshAngle": 25.0,
+  "bodyRemeshTravel": 0.0,
+  "bodyRestraints": false,
+  "bodySpringAnchor": null,
+  "bodySpringAttach": null,
+  "bodySpringDamping": 0.0,
+  "bodySpringRestLength": 0.0,
+  "bodySpringStiffness": 0.0,
+  "bodyState": null,
+  "bodyTest": false,
+  "bodyTurnDamper": 0.0,
+  "bodyTurnSpringDamping": 0.0,
+  "bodyTurnSpringStiffness": 0.0,
+  "bodyTurnX": true,
+  "bodyTurnY": true,
+  "bodyTurnZ": true,
+  "bodyVelocity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "densityLaw": "constant",
+  "flow": "compressible",
+  "fluid": "custom",
+  "gravity": [
+   0.0,
+   0.0,
+   -9.81
+  ],
+  "inviscid": false,
+  "molWeight": 28.96,
+  "mu": 0.00088871,
+  "mu1": 0.001002,
+  "mu2": 1.81e-05,
+  "phase1": "water",
+  "phase1Fluid": "water",
+  "phase2": "air",
+  "phase2Fluid": "air",
+  "remeshInterval": 0.0,
+  "rho": 997.561,
+  "rho1": 998.2,
+  "rho2": 1.225,
+  "rotation": false,
+  "rotationAmplitude": 10.0,
+  "rotationAxes": "global",
+  "rotationAxesOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationAxesX": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "rotationAxesY": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "rotationAxis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "rotationDamping": 0.0,
+  "rotationFrequency": 1.0,
+  "rotationInertia": 0.01,
+  "rotationMethod": "frame",
+  "rotationMotion": "steady",
+  "rotationOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationPatches": [],
+  "rotationRpm": 0.0,
+  "rotationTravel": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationTravelAmplitude": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationTravelFrequency": 0.0,
+  "rotationZone": "all",
+  "sigma": 0.07,
+  "time": "steady",
+  "transonic": false,
+  "turbulence": "kOmegaSST",
+  "viscosityLaw": "constant"
+ },
+ "px": {
+  "porous": {
+   "items": {
+    "r1": null,
+    "r2": null,
+    "r3": {
+     "across": 1000.0,
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "conducts": "yes",
+     "d": 112522645.18234295,
+     "directed": "plates",
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dp1": 20.0,
+     "dp2": 60.0,
+     "f": 0.003007334889796213,
+     "given": "coefficients",
+     "kappa": [
+      108.19,
+      108.19,
+      0.19
+     ],
+     "kind": "porous",
+     "max": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "name": "fins",
+     "point1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "point2": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "radius": 0.01,
+     "shape": "zone_Porous_Medium",
+     "speed": 1.0,
+     "thickness": 0.05,
+     "v1": 0.5,
+     "v2": 1.0
+    }
+   },
+   "on": true
+  },
+  "regions": {
+   "CPU": {
+    "contact": {
+     "Cold_Plate_to_CPU_on_CPU_Cold_Plate_to_CPU": {
+      "kind": "resistance",
+      "resistance": 0.00025
+     }
+    },
+    "power": 250.0,
+    "source": "power"
+   }
+  }
+ },
+ "run": {
+  "adjustTimeStep": true,
+  "cores": 14,
+  "deltaT": 0.001,
+  "endTime": 1.0,
+  "iterations": 6000,
+  "keepLast": 0,
+  "maxAlphaCo": 1.0,
+  "maxCo": 1.0,
+  "maxDeltaT": 0.0001,
+  "pointPictures": false,
+  "stageTarget": "",
+  "staged": false,
+  "stages": {},
+  "steadyBand": 0.0,
+  "steadyDrag": 1e-05,
+  "steadyLift": 0.0001,
+  "steadyStop": true,
+  "steadyWindow": 0,
+  "surfaceStep": "tension",
+  "sweep": false,
+  "sweepIterations": 2500,
+  "sweepKeep": "auto",
+  "sweepSteady": true,
+  "sweepValues": "",
+  "writeEvery": 1000,
+  "writeFormat": "binary",
+  "writeInterval": 0.1
+ },
+ "solids": {
+  "CPU": {
+   "Cp": 702.0,
+   "T": 348.0,
+   "boundaries": {
+    "CPU_Cold_Plate_to_CPU": {
+     "thermal": "adiabatic"
+    },
+    "CPU_outer": {
+     "thermal": "adiabatic"
+    },
+    "nonConformalError_on_CPU_Cold_Plate_to_CPU": {
+     "thermal": "adiabatic"
+    }
+   },
+   "kappa": 124.0,
+   "material": "custom",
+   "rho": 2329.0
+  },
+  "Cold_Plate": {
+   "Cp": 386.0,
+   "T": 310.0,
+   "boundaries": {
+    "Cold_Plate_Cold_Plate_to_CPU": {
+     "thermal": "adiabatic"
+    },
+    "Cold_Plate_Cold_Plate_to_FV_Out": {
+     "thermal": "adiabatic"
+    },
+    "Cold_Plate_Cold_Plate_to_Porous_Medium": {
+     "thermal": "adiabatic"
+    },
+    "Cold_Plate_outer": {
+     "thermal": "adiabatic"
+    },
+    "nonConformalError_on_Cold_Plate_Cold_Plate_to_CPU": {
+     "thermal": "adiabatic"
+    },
+    "nonConformalError_on_Cold_Plate_Cold_Plate_to_FV_Out": {
+     "thermal": "adiabatic"
+    },
+    "nonConformalError_on_Cold_Plate_Cold_Plate_to_Porous_Medium": {
+     "thermal": "adiabatic"
+    }
+   },
+   "kappa": 398.0,
+   "material": "custom",
+   "rho": 8940.0
+  }
+ },
+ "version": 2
+}

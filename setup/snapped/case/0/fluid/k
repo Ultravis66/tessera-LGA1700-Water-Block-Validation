@@ -1,0 +1,130 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/fluid";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.0037500000000000007;
+boundaryField
+{
+    FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    FV_Out_outer
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.0037500000000000007;
+        value           uniform 0.0037500000000000007;
+    }
+    FV_In_outer
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    FV_In_Porous_Medium_to_FV_In
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.01;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_outer
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_to_FV_Out_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_Out_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0037500000000000007;
+    }
+    Porous_Medium_to_FV_In_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_In_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    nonConformalError_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+}
+
+// ************************************************************************* //

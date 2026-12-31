@@ -1,0 +1,519 @@
+{
+ "case": "block_snapped/parts/FV_In",
+ "clockTime_s": 2,
+ "conformedSurfaceEdges": 0,
+ "executionTime_s": 12.616815,
+ "facetIslandsJoined": 0,
+ "maxAcceptableSkewness": 3.8,
+ "narrowGapTriangles": 388,
+ "narrowGapsRefined": 388,
+ "narrowGapsTooNarrow": 0,
+ "raggedBordersJoined": 0,
+ "sealAskedFor": 0,
+ "seamPointsBetweenPatches": 0,
+ "snappedBridgeFaces": 0,
+ "snappedExtentLoss": 2.063357354e-05,
+ "snappedMaxDistance": 0.0001009165543,
+ "snappedMeasuredFaces": 21765,
+ "snappedMeshArea": 0.001247735974,
+ "snappedMissingPlaces": 0,
+ "snappedPatchCount": 3,
+ "snappedPatchReviews": 0,
+ "snappedPatchWorst": "FV_In_outer",
+ "snappedSourceArea": 0.001259710958,
+ "snappedWallDamagedFaces": 0,
+ "snappedWallUnmeasured": 0,
+ "snappedWallWorstCells": 0,
+ "snappedWallWorstDistance": 0,
+ "snappedWallWorstPatch": "",
+ "status": "REVIEW(shape)",
+ "targetMaxSkewness": 3.5,
+ "threads": 16,
+ "wallDamageCells": 0,
+ "wallDamagedFaces": 0,
+ "wallHoles": 0,
+ "wallMissingCells": 0,
+ "wallMissingPlaces": 0,
+ "wallOffsetWarnings": 0,
+ "wallPredictedInvalid": 0,
+ "wallShape": {
+  "measured": true,
+  "limit": 1,
+  "limitExtra": 0.8,
+  "places": 3,
+  "samples": 70752,
+  "missing": 5,
+  "faces": 21765,
+  "standing": 0,
+  "leftOutPockets": 0,
+  "openPieces": 0,
+  "list": [
+   {
+    "kind": "missing",
+    "cells": 1.15804,
+    "metres": 0.000318462,
+    "at": [
+     0.00878857,
+     0.0119996,
+     -0.00446875
+    ],
+    "patches": [
+     "FV_In_outer"
+    ],
+    "missing": 2,
+    "faces": 0
+   },
+   {
+    "kind": "missing",
+    "cells": 1.14196,
+    "metres": 0.00031404,
+    "at": [
+     0.0107136,
+     0.0119996,
+     0.00226875
+    ],
+    "patches": [
+     "FV_In_outer"
+    ],
+    "missing": 1,
+    "faces": 0
+   },
+   {
+    "kind": "missing",
+    "cells": 1.10715,
+    "metres": 0.000304465,
+    "at": [
+     0.0104386,
+     0.0119996,
+     -0.00281875
+    ],
+    "patches": [
+     "FV_In_outer"
+    ],
+    "missing": 2,
+    "faces": 0
+   }
+  ]
+ },
+ "wallStepFaces": 0,
+ "wallUnmeasuredPoints": 0,
+ "keptPass": 0,
+ "passes": [
+  {
+   "pass": 0,
+   "kept": true,
+   "cells": 36797,
+   "steps": [
+    {
+     "name": "start",
+     "s": 0.056390595
+    },
+    {
+     "name": "templateGeneration",
+     "s": 0.032011291
+    },
+    {
+     "name": "surfaceTopology",
+     "s": 0.014909542
+    },
+    {
+     "name": "patchAssignment",
+     "s": 0.10290298
+    },
+    {
+     "name": "surfaceProjection",
+     "s": 0.17896954
+    },
+    {
+     "name": "edgeExtraction",
+     "s": 0.234253036
+    },
+    {
+     "name": "boundaryLayerGeneration",
+     "s": 0.004197165
+    },
+    {
+     "name": "meshOptimisation",
+     "s": 0.227368154
+    },
+    {
+     "name": "boundaryLayerRefinement",
+     "s": 0.041351371
+    }
+   ],
+   "stepsTotal_s": 0.892353674,
+   "layerCoverage": {},
+   "quality": {
+    "layers": true,
+    "validityErrors": 0,
+    "faceTets": 0,
+    "reconstruction": {
+     "before": 11,
+     "tested": 11,
+     "dividedFaces": 0,
+     "cellJoins": 3,
+     "connectedGroups": 0,
+     "collapsedEdges": 0,
+     "separatedEdges": 0,
+     "neighbourStarts": 8,
+     "columnRepairs": 0,
+     "columnCells": 0,
+     "collapsedColumns": 0,
+     "restoredColumns": 0,
+     "restoredLayers": 0,
+     "restoredFaces": 0,
+     "pairedJoins": 0,
+     "retiledFaces": 0,
+     "optimizedFaces": 2,
+     "irregularStarts": 6,
+     "irregularFits": 0,
+     "adjustedWallPoints": 0,
+     "irregularPanels": 0,
+     "irregularRegions": 0,
+     "irregularWalls": 0,
+     "irregularJoins": 0,
+     "balancedPanels": 0,
+     "thickenedFaces": 0,
+     "slideFits": 0,
+     "panelFlips": 0,
+     "cavityGroups": 0,
+     "cavityTrials": 958,
+     "weldedEdges": 1,
+     "flatTriangles": 0,
+     "junctionSites": 0,
+     "planePoints": 0,
+     "straightPoints": 0,
+     "straightRepairs": 0,
+     "adaptiveColumns": 0,
+     "refills": 0,
+     "refillCells": 0,
+     "refillFaces": 0,
+     "refillTrials": 3084,
+     "clearanceSites": 4,
+     "clearanceTargets": 1,
+     "wallTargetsMissed": 3,
+     "coupledFits": 0,
+     "coupledPoints": 0,
+     "wallSplits": 0,
+     "jointTrials": 2,
+     "regionalTrials": 0,
+     "surfaceSites": 3,
+     "surfaceTrials": 0,
+     "surfaceRepairs": 0,
+     "rowTrials": 0,
+     "regrownRows": 0,
+     "rowPoints": 0,
+     "regionalRepairs": 0,
+     "regionalBands": 0,
+     "regionalFaces": 0,
+     "hybridTrials": 198,
+     "sourceSites": 3,
+     "sourceNoCut": 1,
+     "sourceLayouts": 9,
+     "sourceShape": 9,
+     "sourceDistance": 0,
+     "sourceClearance": 0,
+     "sourceFits": 0,
+     "sourceCreases": 0,
+     "sourceHubs": 0,
+     "foldedCandidates": 2,
+     "foldedCaps": 0,
+     "sharedStrips": 0,
+     "sharedCandidates": 0,
+     "sharedTrials": 0,
+     "sharedFanTrials": 0,
+     "sharedFanRepairs": 0,
+     "sharedRepairedFaces": 0,
+     "sharedWorkers": 0,
+     "sharedRejectSurface": 0,
+     "sharedRejectCells": 0,
+     "sharedStaggeredCandidates": 0,
+     "sharedStaggered": 0,
+     "chainCandidates": 0,
+     "chainTrials": 0,
+     "chainRepairs": 0,
+     "chainRepairedFaces": 0,
+     "chainStaggered": 0,
+     "chainRejectSurface": 0,
+     "chainRejectCells": 0,
+     "chainWorkers": 0,
+     "frontCandidates": 0,
+     "frontTrials": 0,
+     "frontRepairs": 0,
+     "frontRepairedFaces": 0,
+     "frontMaxColumns": 0,
+     "frontColumns": 0,
+     "frontDoubleTrials": 0,
+     "frontDoubleRepairs": 0,
+     "frontSurfaceFits": 0,
+     "frontWorkers": 0,
+     "frontRejectSurface": 0,
+     "frontRejectCells": 0,
+     "volumeRejectedSurface": 0,
+     "volumeRejectedShellError": 0,
+     "volumeRejectedVolumeError": 0,
+     "volumeRejectedInvalid": 0,
+     "volumeRejectedFaceTet": 0,
+     "volumeRejectedWeight": 0,
+     "volumeRejectedAngle": 0,
+     "volumeRejectedSkew": 0,
+     "volumeRejectedDepth": 0,
+     "volumeSites": 0,
+     "volumeTrials": 0,
+     "volumeRepairs": 0,
+     "volumeCells": 0,
+     "volumeFaces": 0,
+     "volumeCrossings": 0,
+     "unequalBands": 0,
+     "coreSites": 3,
+     "coreTrials": 275,
+     "coreRepairs": 1,
+     "coreCells": 3,
+     "coreFaces": 1,
+     "hybridRepairs": 0,
+     "hybridPyramids": 0,
+     "hybridTets": 0,
+     "hybridFaces": 0,
+     "jointRepairs": 0,
+     "jointWalls": 0,
+     "jointInterfaces": 0,
+     "jointPoints": 0,
+     "jointMovedRepairs": 0,
+     "jointMovedWalls": 0,
+     "deepWallOffsets": 0,
+     "multiTrials": 0,
+     "multiRefills": 0,
+     "multiParents": 0,
+     "multiCells": 0,
+     "multiFaces": 0,
+     "maxSpacingRatio": 1,
+     "irregularSeconds": 0.030994313,
+     "restoreSeconds": 0.00015335,
+     "neighbourSeconds": 0.005446424,
+     "stackStarts": 8,
+     "stackTrials": 1,
+     "stacks": 0,
+     "stackCells": 0,
+     "sectors": 0,
+     "panelStacks": 0,
+     "stackFaces": 0,
+     "stackSeconds": 0.0004161,
+     "seconds": 0.00865352
+    },
+    "lowWeightFaces": 0,
+    "minWeight": 0.09005089143,
+    "aboveTarget": 0,
+    "maxSkew": 3.499996589,
+    "worstAt": [
+     0,
+     0,
+     0
+    ],
+    "complete": true
+   },
+   "repairTimes_s": {
+    "smoothing": 0.022899662,
+    "faceTets": 0.007432642,
+    "folds": 0.00036397,
+    "measuring": 0.112890001
+   }
+  }
+ ],
+ "checkMesh": {
+  "regular": {
+   "ok": true,
+   "failedChecks": 0,
+   "cells": 36797,
+   "maxSkew": 3.5,
+   "maxNonOrtho": 69.5408,
+   "severeNonOrtho": 0
+  }
+ },
+ "warnings": [
+  {
+   "stage": "Shape",
+   "text": "The mesh does not follow the geometry in 3 places. The worst: the wall is not in the mesh within 1.2 cells (0.000318 m) of its place, on FV_In_outer at (0.00878857 0.0119996 -0.00446875) m. A gap there is closed, a thin part has lost its edge or a part is left out, most often because the cells are too large. Look at the place, use finer cells on FV_In_outer and run again: a gap needs 4 to 5 cells across it, a thin part cells no larger than its thickness. Where the flow through that place does not matter, the mesh can be run as it is."
+  },
+  {
+   "stage": "Wall fidelity",
+   "text": "The retained pass checked 21,766 boundary faces. 45 had a point more than 5% of the face size off the surface. 0 others reached across patch junctions. These are finer checks than the wall damage limit. Inspect the affected patches in Quality."
+  }
+ ],
+ "repairProgress": {
+  "source": "markers",
+  "rounds": [
+   {
+    "wallFaces": 0,
+    "steps_s": {
+     "start": 0.0563906,
+     "templateGeneration": 0.0320113,
+     "surfaceTopology": 0.0149095,
+     "patchAssignment": 0.102903,
+     "surfaceProjection": 0.17897,
+     "edgeExtraction": 0.234253,
+     "boundaryLayerGeneration": 0.00419717,
+     "meshOptimisation": 0.227368,
+     "boundaryLayerRefinement": 0.0413514
+    },
+    "seconds": 0.892484,
+    "kind": "whole",
+    "cells": 36800,
+    "predictedInvalid": 0,
+    "cumulativeCostMeshes": 0.0,
+    "pass": 0,
+    "places": 0,
+    "stage": 0,
+    "measured": true,
+    "round": 1,
+    "costMeshes": 0.0,
+    "repeated": false,
+    "total": 0,
+    "trend": "start",
+    "stalled": false
+   }
+  ],
+  "roundCount": 1,
+  "repairRounds": 0,
+  "wholeRounds": 1,
+  "windowRounds": 0,
+  "spliceRounds": 0,
+  "octreeReuses": 0,
+  "timedRounds": 1,
+  "clockTime_s": 2.0,
+  "elapsed_s": 0.892484,
+  "repairTime_s": 0,
+  "costMeshes": 0.0,
+  "steps_s": {
+   "start": 0.0563906,
+   "templateGeneration": 0.0320113,
+   "surfaceTopology": 0.0149095,
+   "patchAssignment": 0.102903,
+   "surfaceProjection": 0.17897,
+   "edgeExtraction": 0.234253,
+   "boundaryLayerGeneration": 0.00419717,
+   "meshOptimisation": 0.227368,
+   "boundaryLayerRefinement": 0.0413514
+  },
+  "allowances": [],
+  "repeatedPlaces": [],
+  "repeatedSiteSets": [],
+  "stalledCostMeshes": 0,
+  "stalledRounds": 0,
+  "stalledTime_s": 0,
+  "repeatedRounds": 0,
+  "unchangedRounds": 0
+ },
+ "stackRejections": {
+  "shell": 0,
+  "volume": 0,
+  "validity": 0,
+  "decomposition": 1,
+  "weight": 0,
+  "angle": 0,
+  "skew": 0,
+  "thickness": 0,
+  "surface": 0
+ },
+ "wallDetail": {
+  "measured": 21766,
+  "offset": 45,
+  "across": 0,
+  "passIndex": 0
+ },
+ "boundaryLayerRefinement": {
+  "scope": "kept-pass",
+  "keptPass": 0,
+  "state": "not-attempted",
+  "statusSuffix": ""
+ },
+ "acceptance": {
+  "faceTets": 0,
+  "affectedCells": 0,
+  "centreFailures": 0,
+  "baseFailures": 0,
+  "patches": {},
+  "boundaryEdges": {
+   "total": 43280,
+   "defects": 0,
+   "open": 0,
+   "shared": 0,
+   "misoriented": 0
+  },
+  "boundaryPoints": {
+   "total": 21517,
+   "defects": 0,
+   "atBadEdges": 0
+  },
+  "squashedFaces": {
+   "total": 128990,
+   "faces": 0,
+   "boundary": 0,
+   "patches": {}
+  },
+  "meshFiles": {
+   "points": [
+    1325803,
+    1798631322114847977,
+    1489193
+   ],
+   "faces": [
+    2873774,
+    1798631322118847881,
+    1489194
+   ],
+   "owner": [
+    516649,
+    1798631322118847881,
+    1489195
+   ],
+   "neighbour": [
+    516653,
+    1798631322118847881,
+    1489196
+   ],
+   "boundary": [
+    915,
+    1798631322118847881,
+    1489197
+   ]
+  },
+  "meshContents": {
+   "points": [
+    1325803,
+    "e9f1837fdf9bed52081a7e1374964973f4bf01f6"
+   ],
+   "faces": [
+    2873774,
+    "662bcad703492eb9dce693aec56cf79f516cfc35"
+   ],
+   "owner": [
+    516649,
+    "dc31c5d6956419deda630fd63bb19897ba21904f"
+   ],
+   "neighbour": [
+    516653,
+    "31a43ff389b10084f210db3a829709b6cef5d1b7"
+   ],
+   "boundary": [
+    [
+     "FV_In_outer",
+     19643,
+     107225
+    ],
+    [
+     "Porous_Medium_to_FV_In",
+     1478,
+     126868
+    ],
+    [
+     "inlet",
+     644,
+     128346
+    ]
+   ]
+  },
+  "verdict": "REVIEW(shape)"
+ },
+ "watchdog": "REVIEW(shape) cells=36797 maxSkew=3.5 skewFaces=0 maxNonOrtho=69.5408 severe70=0 qualityPasses=1 time=0:01.22 memKB=177872",
+ "layerReport": {}
+}

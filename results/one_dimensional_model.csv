@@ -1,0 +1,4 @@
+point,mass_flow_kg_s,contact_resistance_K_W,CPU_C,plate_C,outlet_C
+baseline,0.01,0.14140,73.160,37.809,32.828
+high_flow,0.04,0.14140,68.846,33.495,28.345
+better_paste,0.01,0.05187,50.776,37.809,32.828

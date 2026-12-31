@@ -1,0 +1,44 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/Cold_Plate.fms";
+maxCellSize     0.0016;
+renameBoundary
+{
+    newPatchNames
+    {
+        Cold_Plate_to_Porous_Medium
+        {
+            newName                 Cold_Plate_to_Porous_Medium;
+            type                    wall;
+        }
+        Cold_Plate_to_FV_Out
+        {
+            newName                 Cold_Plate_to_FV_Out;
+            type                    wall;
+        }
+        Cold_Plate_outer
+        {
+            newName                 Cold_Plate_outer;
+            type                    wall;
+        }
+        Cold_Plate_to_CPU
+        {
+            newName                 Cold_Plate_to_CPU;
+            type                    wall;
+        }
+    }
+}
+
+cutCell
+{
+    enabled                 true;
+}
+
+boundaryCellSize 0.0004;

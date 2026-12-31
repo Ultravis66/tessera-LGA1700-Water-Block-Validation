@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/CPU";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 346.0;
+boundaryField
+{
+    CPU_outer
+    {
+        type            zeroGradient;
+    }
+    CPU_Cold_Plate_to_CPU
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_to_CPU_on_CPU_Cold_Plate_to_CPU
+    {
+        type            coupledTemperature;
+        h               uniform 4000.0;
+        value           uniform 346.0;
+    }
+    nonConformalError_on_CPU_Cold_Plate_to_CPU
+    {
+        type            nonConformalError;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,34 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/FV_In.fms";
+maxCellSize     0.0008;
+renameBoundary
+{
+    newPatchNames
+    {
+        Porous_Medium_to_FV_In
+        {
+            newName                 Porous_Medium_to_FV_In;
+            type                    wall;
+        }
+        FV_In_outer
+        {
+            newName                 FV_In_outer;
+            type                    wall;
+        }
+        inlet
+        {
+            newName                 inlet;
+            type                    patch;
+        }
+    }
+}
+boundaryCellSize 0.0002;
+

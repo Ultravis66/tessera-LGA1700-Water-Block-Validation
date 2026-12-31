@@ -1,0 +1,39 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/Porous_Medium.fms";
+maxCellSize     0.00055;
+renameBoundary
+{
+    newPatchNames
+    {
+        Cold_Plate_to_Porous_Medium
+        {
+            newName                 Cold_Plate_to_Porous_Medium;
+            type                    wall;
+        }
+        Porous_Medium_to_FV_Out
+        {
+            newName                 Porous_Medium_to_FV_Out;
+            type                    wall;
+        }
+        Porous_Medium_outer
+        {
+            newName                 Porous_Medium_outer;
+            type                    wall;
+        }
+        Porous_Medium_to_FV_In
+        {
+            newName                 Porous_Medium_to_FV_In;
+            type                    wall;
+        }
+    }
+}
+boundaryCellSize 0.0001375;
+

@@ -1,0 +1,36 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant/Cold_Plate";
+    object      physicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType      constSolidThermo;
+rho
+{
+    type            uniform;
+    value           8940.0;
+}
+
+Cv
+{
+    type            uniform;
+    value           386.0;
+}
+
+kappa
+{
+    type            uniform;
+    value           398.0;
+}
+
+// ************************************************************************* //

@@ -1,0 +1,116 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/fluid";
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 0.0;
+boundaryField
+{
+    FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            zeroGradient;
+    }
+    FV_Out_outer
+    {
+        type            zeroGradient;
+    }
+    FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            zeroGradient;
+    }
+    outlet
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    FV_In_outer
+    {
+        type            zeroGradient;
+    }
+    FV_In_Porous_Medium_to_FV_In
+    {
+        type            zeroGradient;
+    }
+    inlet
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_outer
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_to_FV_Out_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_Out_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            zeroGradient;
+    }
+    Porous_Medium_to_FV_In_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_In_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    nonConformalError_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+}
+
+// ************************************************************************* //

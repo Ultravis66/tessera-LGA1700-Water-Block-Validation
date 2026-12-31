@@ -1,0 +1,40 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant/fluid";
+    object      fvModels;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+porous_r3
+{
+    type            porosityForce;
+    porosityForce
+    {
+        type            DarcyForchheimer;
+        cellZone        Porous_Medium;
+        d               (-1000.0 112522645.18234295 112522645.18234295);
+        f               (-1000.0 0.003007334889796213 0.003007334889796213);
+        coordinateSystem
+        {
+            type            cartesian;
+            origin          (0 0 0);
+            coordinateRotation
+            {
+                type            axesRotation;
+                e1              (0.0 0.0 1.0);
+                e3              (1.0 0.0 0.0);
+            }
+        }
+    }
+}
+
+// ************************************************************************* //

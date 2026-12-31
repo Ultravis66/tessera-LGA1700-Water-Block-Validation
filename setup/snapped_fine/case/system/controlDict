@@ -1,0 +1,145 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+regionSolvers
+{
+    fluid           fluid;
+    CPU             solid;
+    Cold_Plate      solid;
+}
+
+startFrom         latestTime;
+startTime         0;
+stopAt            writeNow;
+endTime           6000;
+deltaT            1;
+writeControl      timeStep;
+writeInterval     1000;
+purgeWrite        0;
+writeFormat       binary;
+writePrecision    8;
+writeCompression  off;
+timeFormat        general;
+timePrecision     8;
+runTimeModifiable yes;
+functions
+{
+    flow_outlet
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        select          patch;
+        patch           outlet;
+        fields          (phi);
+        operation       sum;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        region          fluid;
+    }
+    flow_inlet
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        select          patch;
+        patch           inlet;
+        fields          (phi);
+        operation       sum;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        region          fluid;
+    }
+    yPlus
+    {
+        type            yPlus;
+        libs            ("libfieldFunctionObjects.so");
+        executeControl  writeTime;
+        writeControl    writeTime;
+        region          fluid;
+    }
+    T_CPU
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        region          CPU;
+        cellZone        all;
+        fields          (T);
+        operation       volAverage;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+    }
+    T_Cold_Plate
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        region          Cold_Plate;
+        cellZone        all;
+        fields          (T);
+        operation       volAverage;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+    }
+    Twall_Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        select          patch;
+        patch           Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out;
+        fields          (T);
+        operation       areaAverage;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        region          fluid;
+    }
+    Twall_Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        select          patch;
+        patch           Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium;
+        fields          (T);
+        operation       areaAverage;
+        writeFields     no;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        region          fluid;
+    }
+    wallHeatFlux
+    {
+        type            wallHeatFlux;
+        libs            ("libfieldFunctionObjects.so");
+        patches         (Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium);
+        objects         ();
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        region          fluid;
+    }
+}
+
+libs              ("of_models2/lib-of$WM_PROJECT_VERSION/libjointWalls.so" "of_models2/lib-of$WM_PROJECT_VERSION/libporousConduction.so");
+
+// ************************************************************************* //

@@ -1,0 +1,33 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/CPU.fms";
+maxCellSize     0.0011;
+renameBoundary
+{
+    newPatchNames
+    {
+        Cold_Plate_to_CPU
+        {
+            newName                 Cold_Plate_to_CPU;
+            type                    wall;
+        }
+        CPU_outer
+        {
+            newName                 CPU_outer;
+            type                    wall;
+        }
+    }
+}
+
+cutCell
+{
+    enabled                 true;
+}
+

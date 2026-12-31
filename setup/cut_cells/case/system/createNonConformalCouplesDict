@@ -1,0 +1,30 @@
+FoamFile { version 2.0; format ascii; class dictionary; object createNonConformalCouplesDict; }
+// written by tools/parts/parts.py: one couple for every patch two parts share
+fields          no;
+
+nonConformalCouples
+{
+    Cold_Plate_to_FV_Out
+    {
+        owner     { region Cold_Plate; patch Cold_Plate_Cold_Plate_to_FV_Out; }
+        neighbour { region region0; patch FV_Out_Cold_Plate_to_FV_Out; }
+    }
+    Porous_Medium_to_FV_Out
+    {
+        patches         (FV_Out_Porous_Medium_to_FV_Out Porous_Medium_Porous_Medium_to_FV_Out);
+    }
+    Cold_Plate_to_Porous_Medium
+    {
+        owner     { region Cold_Plate; patch Cold_Plate_Cold_Plate_to_Porous_Medium; }
+        neighbour { region region0; patch Porous_Medium_Cold_Plate_to_Porous_Medium; }
+    }
+    Cold_Plate_to_CPU
+    {
+        owner     { region CPU; patch CPU_Cold_Plate_to_CPU; }
+        neighbour { region Cold_Plate; patch Cold_Plate_Cold_Plate_to_CPU; }
+    }
+    Porous_Medium_to_FV_In
+    {
+        patches         (FV_In_Porous_Medium_to_FV_In Porous_Medium_Porous_Medium_to_FV_In);
+    }
+}

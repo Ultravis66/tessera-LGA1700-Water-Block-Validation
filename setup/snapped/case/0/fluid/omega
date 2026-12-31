@@ -1,0 +1,130 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/fluid";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 420.9307591902871;
+boundaryField
+{
+    FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    FV_Out_outer
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 420.9307591902871;
+        value           uniform 420.9307591902871;
+    }
+    FV_In_outer
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    FV_In_Porous_Medium_to_FV_In
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    inlet
+    {
+        type            turbulentMixingLengthFrequencyInlet;
+        mixingLength    0.001;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_outer
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Cold_Plate_to_FV_Out_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_to_FV_Out_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_Out_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalCyclic;
+    }
+    Cold_Plate_to_Porous_Medium_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            jointOmegaWallFunction;
+        value           uniform 420.9307591902871;
+    }
+    Porous_Medium_to_FV_In_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    Porous_Medium_to_FV_In_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalCyclic;
+    }
+    nonConformalError_on_FV_Out_Cold_Plate_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_Out_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Cold_Plate_to_Porous_Medium
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_FV_In_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Porous_Medium_Porous_Medium_to_FV_In
+    {
+        type            nonConformalError;
+    }
+}
+
+// ************************************************************************* //

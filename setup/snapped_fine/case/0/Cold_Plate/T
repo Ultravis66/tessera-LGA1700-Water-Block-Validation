@@ -1,0 +1,66 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/Cold_Plate";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 308.0;
+boundaryField
+{
+    Cold_Plate_outer
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_Cold_Plate_to_CPU
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_Cold_Plate_to_FV_Out
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_Cold_Plate_to_Porous_Medium
+    {
+        type            zeroGradient;
+    }
+    Cold_Plate_to_FV_Out_on_Cold_Plate_Cold_Plate_to_FV_Out
+    {
+        type            coupledTemperature;
+        value           uniform 308.0;
+    }
+    Cold_Plate_to_Porous_Medium_on_Cold_Plate_Cold_Plate_to_Porous_Medium
+    {
+        type            coupledTemperature;
+        value           uniform 308.0;
+    }
+    Cold_Plate_to_CPU_on_Cold_Plate_Cold_Plate_to_CPU
+    {
+        type            coupledTemperature;
+        value           uniform 308.0;
+    }
+    nonConformalError_on_Cold_Plate_Cold_Plate_to_FV_Out
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Cold_Plate_Cold_Plate_to_Porous_Medium
+    {
+        type            nonConformalError;
+    }
+    nonConformalError_on_Cold_Plate_Cold_Plate_to_CPU
+    {
+        type            nonConformalError;
+    }
+}
+
+// ************************************************************************* //

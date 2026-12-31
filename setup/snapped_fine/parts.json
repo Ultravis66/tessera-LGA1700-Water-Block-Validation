@@ -1,0 +1,47 @@
+{
+ "surface": "constant/triSurface/block_fine.fms",
+ "parts": {
+  "FV_Out": {
+   "kind": "fluid",
+   "patches": [
+    "Cold_Plate_to_FV_Out",
+    "Porous_Medium_to_FV_Out",
+    "FV_Out_outer",
+    "outlet"
+   ]
+  },
+  "Cold_Plate": {
+   "kind": "solid",
+   "patches": [
+    "Cold_Plate_to_Porous_Medium",
+    "Cold_Plate_to_FV_Out",
+    "Cold_Plate_outer",
+    "Cold_Plate_to_CPU"
+   ]
+  },
+  "CPU": {
+   "kind": "solid",
+   "patches": [
+    "Cold_Plate_to_CPU",
+    "CPU_outer"
+   ]
+  },
+  "FV_In": {
+   "kind": "fluid",
+   "patches": [
+    "Porous_Medium_to_FV_In",
+    "FV_In_outer",
+    "inlet"
+   ]
+  },
+  "Porous_Medium": {
+   "kind": "fluid",
+   "patches": [
+    "Cold_Plate_to_Porous_Medium",
+    "Porous_Medium_to_FV_Out",
+    "Porous_Medium_outer",
+    "Porous_Medium_to_FV_In"
+   ]
+  }
+ }
+}
