@@ -150,3 +150,7 @@ The fin block runs out to a sharp edge at both ends. The snapped mesh cuts off t
 | `setup/` | for each mesh: the mesh settings of the five parts, and the complete baseline case without the mesh and the surfaces |
 | `results/` | `summary.csv`, `one_dimensional_model.csv` (the 1D model at the same three points), and for each run the settings and the temperatures at every step |
 | `pictures/` | all pictures |
+
+## Licence
+
+GPL-3.0, as Tessera: see [LICENSE](LICENSE). The original cooler model belongs to its author on GrabCAD and is not included here.
